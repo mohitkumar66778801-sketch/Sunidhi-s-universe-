@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09051b">
+<title>Sunidhi's Galaxy ✨</title>
+<style>
+:root{--bg:#09051b;--panel:#171033;--purple:#a78bfa;--pink:#f0abfc;--white:#fff;--muted:#c9bee9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#34205f 0%,#100a2a 42%,#070414 100%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 2.5s infinite alternate}
+@keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.35)}}
+.shooting{position:fixed;width:130px;height:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-35deg);z-index:1;pointer-events:none;animation:shoot 1.2s linear forwards}
+@keyframes shoot{from{opacity:1;translate:0 0}to{opacity:0;translate:-280px 180px}}
+main{position:relative;z-index:2;max-width:850px;margin:auto;padding:18px}
+section{margin:22px 0;padding:24px 18px;border:1px solid #9b7bdf55;border-radius:24px;background:#130d2bd9;box-shadow:0 12px 45px #0005;backdrop-filter:blur(8px)}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:transparent;border:0;box-shadow:none}
+h1{font-size:clamp(2.3rem,10vw,4.8rem);line-height:1.05;margin:12px 0;background:linear-gradient(90deg,#fff,#d8b4fe,#f5d0fe);color:transparent;background-clip:text}
+h2{color:#e9d5ff;margin-top:0}
+p{line-height:1.7;color:var(--muted)}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;color:#d8b4fe;font-size:.78rem}
+.moon{font-size:4.5rem;filter:drop-shadow(0 0 22px #c4b5fd);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+button{border:0;border-radius:999px;padding:12px 18px;margin:5px;background:linear-gradient(120deg,#8b5cf6,#d946ef);color:white;font-weight:700;font-size:.95rem;cursor:pointer;box-shadow:0 5px 18px #8b5cf655}
+button:active{transform:scale(.97)}
+button.secondary{background:#302253;border:1px solid #a78bfa}
+button:disabled{opacity:.55;cursor:not-allowed}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.timebox{background:#241747;border:1px solid #a78bfa66;border-radius:15px;padding:12px 4px}
+.timebox strong{display:block;font-size:clamp(1.4rem,6vw,2.3rem);color:#f5d0fe}
+.timebox span{font-size:.72rem;color:#c4b5fd}
+.letter{white-space:pre-line;text-align:left;background:#21163e;padding:20px;border-radius:18px;border-left:3px solid #d8b4fe}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.game{background:#21163e;border:1px solid #9b7bdf66;border-radius:16px;padding:14px;text-align:center}
+.game h3{margin:4px 0 8px;color:#f5d0fe}
+#catchArea{height:220px;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(circle,#39205e,#100923);border:1px solid #8b5cf6}
+.catchStar{position:absolute;font-size:30px;padding:0;background:transparent;box-shadow:none}
+#memoryBoard{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+.mem{height:58px;border-radius:12px;background:#3b2468;font-size:1.5rem;padding:0;margin:0}
+.mem.revealed{background:#eee2ff;color:#271347}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gift{font-size:2.2rem;padding:16px 2px;border-radius:15px;background:#35205b}
+#quizOptions{display:grid;gap:8px}
+#quizOptions button{border-radius:12px;margin:0;background:#39235f}
+.wishbox{font-size:1.1rem;color:#f5d0fe;min-height:60px;padding:16px;background:#21163e;border-radius:15px}
+.months{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.month{background:#21163e;padding:12px;border-radius:12px;color:#e9d5ff}
+footer{text-align:center;padding:25px;color:#bdaee0;font-size:.85rem}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.burst{position:absolute;font-size:2rem;animation:burst 1.8s ease-out forwards}
+@keyframes burst{0%{transform:scale(.2);opacity:0}30%{opacity:1}100%{transform:translateY(-160px) scale(2.2);opacity:0}}
+.small{font-size:.82rem;color:#bcaedc}
+@media(max-width:480px){main{padding:10px}.grid{grid-template-columns:1fr}section{padding:20px 14px}.months{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div id="fireworks"></div>
+<main>
+<section class="hero" id="home">
+  <div class="moon">🌙</div>
+  <div class="eyebrow">A little universe made for you</div>
+  <h1>Sunidhi's<br>Galaxy</h1>
+  <p>One special friend. A universe of wishes. ✨</p>
+  <button onclick="document.getElementById('surprise').scrollIntoView({behavior:'smooth'})">Open Your Surprise 🎁</button>
+  <p class="small">Made with friendship, stars and lots of good wishes.</p>
+</section>
+
+<section id="surprise">
+  <div class="eyebrow">A new chapter is almost here</div>
+  <h2>✨ Countdown to 2027</h2>
+  <p>May the new year bring you beautiful moments and new reasons to smile.</p>
+  <div class="countdown">
+    <div class="timebox"><strong id="days">00</strong><span>DAYS</span></div>
+    <div class="timebox"><strong id="hours">00</strong><span>HOURS</span></div>
+    <div class="timebox"><strong id="minutes">00</strong><span>MINUTES</span></div>
+    <div class="timebox"><strong id="seconds">00</strong><span>SECONDS</span></div>
+  </div>
+  <p id="countMessage" class="small">Counting down to midnight in India 🇮🇳</p>
+</section>
+
+<section>
+  <h2>💌 A Letter For You</h2>
+  <div class="letter">Dear Sunidhi,
+
+Some people make ordinary days feel a little brighter just by being themselves. I'm glad our friendship is one of the lovely parts of my year.
+
+I hope 2027 gives you countless reasons to smile, courage for every new challenge, and beautiful memories you'll always keep.
+
+Keep being your kind, wonderful self. Never stop believing in your dreams.
+
+Happy New Year, Sunidhi! ❤️
+
+— Your best friend</div>
+</section>
+
+<section>
+  <h2>🌟 12 Wishes For You</h2>
+  <div class="months">
+    <div class="month">January ✨<br><span class="small">Fresh beginnings</span></div>
+    <div class="month">February 💗<br><span class="small">Lots of smiles</span></div>
+    <div class="month">March 🌷<br><span class="small">New adventures</span></div>
+    <div class="month">April 🦋<br><span class="small">Confidence</span></div>
+    <div class="month">May 🌈<br><span class="small">Happy memories</span></div>
+    <div class="month">June ☀️<br><span class="small">Bright days</span></div>
+    <div class="month">July ⭐<br><span class="small">New achievements</span></div>
+    <div class="month">August 🌻<br><span class="small">More laughter</span></div>
+    <div class="month">September 🌙<br><span class="small">Peace and calm</span></div>
+    <div class="month">October 🎀<br><span class="small">Sweet surprises</span></div>
+    <div class="month">November 💫<br><span class="small">Dreams coming true</span></div>
+    <div class="month">December 🎆<br><span class="small">A lovely year-end</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>🎮 The Galaxy Game Zone</h2>
+  <p class="small">Five little games made for a little fun!</p>
+  <div class="game">
+    <h3>1. Catch the Stars ⭐</h3>
+    <p>Tap as many stars as you can in 15 seconds.</p>
+    <div id="catchArea"><span class="small">Press Start, then catch the stars!</span></div>
+    <p>Score: <b id="score">0</b> · Time: <b id="catchTime">15</b>s</p>
+    <button id="catchStart" onclick="startCatch()">Start Game</button>
+  </div>
+  <div class="game" style="margin-top:12px">
+    <h3>2. Memory Match 🧠</h3>
+    <p>Find all matching pairs.</p>
+    <div id="memoryBoard"></div>
+    <p id="memoryStatus" class="small">Moves: 0</p>
+    <button class="secondary" onclick="initMemory()">Restart</button>
+  </div>
+  <div class="game" style="margin-top:12px">
+    <h3>3. Mystery Gifts 🎁</h3>
+    <p>Choose one gift to reveal your surprise.</p>
+    <div class="gifts">
+      <button class="gift" onclick="openGift(0)">🎁</button>
+      <button class="gift" onclick="openGift(1)">🎁</button>
+      <button class="gift" onclick="openGift(2)">🎁</button>
+    </div>
+    <p id="giftResult" class="wishbox">Three gifts are waiting for you...</p>
+    <button class="secondary" onclick="resetGifts()">Try another time</button>
+  </div>
+  <div class="game" style="margin-top:12px">
+    <h3>4. Best Friend Quiz ❤️</h3>
+    <p id="quizQuestion">Ready for a fun question?</p>
+    <div id="quizOptions"></div>
+    <p id="quizFeedback" class="small"></p>
+    <button class="secondary" onclick="nextQuiz()">Start / Next Question</button>
+  </div>
+  <div class="game" style="margin-top:12px">
+    <h3>5. Lucky Star 🌠</h3>
+    <p>Tap the button and receive a little wish.</p>
+    <div id="luckyWish" class="wishbox">Your star is waiting...</div>
+    <button onclick="newWish()">Reveal My Wish ✨</button>
+  </div>
+</section>
+
+<section>
+  <h2>🌌 Five Things That Make You Special</h2>
+  <div class="grid">
+    <div class="month">💗 A kind heart</div>
+    <div class="month">✨ A bright smile</div>
+    <div class="month">🌷 A caring nature</div>
+    <div class="month">🦋 Your own strength</div>
+    <div class="month">⭐ A lovely friend</div>
+  </div>
+</section>
+
+<section style="text-align:center">
+  <div class="moon">🎆</div>
+  <h2>Happy New Year, Sunidhi!</h2>
+  <p>May your days sparkle like the stars and may your dreams find their way to you.</p>
+  <h1 style="font-size:2.5rem">Keep Shining ✨</h1>
+  <button onclick="celebrate()">Launch Your Fireworks 🎇</button>
+  <p class="small">A universe of good wishes, just for you.</p>
+</section>
+
+<section>
+  <h2>🎵 Galaxy Music</h2>
+  <p>This website makes a gentle original electronic melody. Tap play to start; your phone may require a tap before sound can play.</p>
+  <button id="musicButton" onclick="toggleMusic()">▶ Play Galaxy Music</button>
+  <p class="small">You can pause it whenever you like.</p>
+</section>
+<footer>Made especially for Sunidhi ❤️ · From your best friend</footer>
+</main>
+<script>
+// Create a gentle starfield
+const starLayer=document.getElementById('stars');
+for(let i=0;i<100;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.width=s.style.height=(1+Math.random()*2.5)+'px';s.style.animationDelay=Math.random()*3+'s';starLayer.appendChild(s)}
+setInterval(()=>{const s=document.createElement('div');s.className='shooting';s.style.left=(35+Math.random()*65)+'%';s.style.top=(Math.random()*55)+'%';document.body.appendChild(s);setTimeout(()=>s.remove(),1300)},4200);
+
+// Countdown to 1 January 2027 at midnight, India Standard Time (UTC+05:30)
+function updateCountdown(){
+ const target=Date.parse('2027-01-01T00:00:00+05:30');
+ const diff=target-Date.now();
+ if(diff<=0){['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');document.getElementById('countMessage').textContent='Happy New Year 2027, Sunidhi! 🎆';return}
+ const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+ document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+// Game 1: catch stars
+let catchScore=0,catchRemaining=15,catchInterval=null,catchClock=null;
+function startCatch(){
+ clearInterval(catchInterval);clearInterval(catchClock);catchScore=0;catchRemaining=15;
+ document.getElementById('score').textContent='0';document.getElementById('catchTime').textContent='15';
+ const area=document.getElementById('catchArea');area.innerHTML='';
+ function spawn(){area.innerHTML='';const b=document.createElement('button');b.className='catchStar';b.textContent='⭐';b.style.left=Math.random()*78+'%';b.style.top=Math.random()*70+'%';b.onclick=()=>{catchScore++;document.getElementById('score').textContent=catchScore;spawn()};area.appendChild(b)}
+ spawn();catchInterval=setInterval(spawn,850);
+ catchClock=setInterval(()=>{catchRemaining--;document.getElementById('catchTime').textContent=catchRemaining;if(catchRemaining<=0){clearInterval(catchInterval);clearInterval(catchClock);area.innerHTML='<p style="padding:65px 5px">Time's up! Great job! 🌟</p>'}},1000);
+}
+
+// Game 2: memory match
+let memFirst=null,memLock=false,memMoves=0,memPairs=0;
+function initMemory(){
+ const symbols=['🌙','⭐','💜','🪐','🌸','🎀','🌙','⭐','💜','🪐','🌸','🎀'].sort(()=>Math.random()-.5);
+ const board=document.getElementById('memoryBoard');board.innerHTML='';memFirst=null;memLock=false;memMoves=0;memPairs=0;document.getElementById('memoryStatus').textContent='Moves: 0 · Pairs: 0';
+ symbols.forEach((symbol,index)=>{const b=document.createElement('button');b.className='mem';b.textContent='?';b.dataset.symbol=symbol;b.dataset.index=index;b.onclick=()=>flipMemory(b);board.appendChild(b)});
+}
+function flipMemory(b){
+ if(memLock||b.classList.contains('revealed'))return;b.textContent=b.dataset.symbol;b.classList.add('revealed');
+ if(!memFirst){memFirst=b;return}memMoves++;document.getElementById('memoryStatus').textContent='Moves: '+memMoves+' · Pairs: '+memPairs;
+ if(memFirst.dataset.symbol===b.dataset.symbol){memPairs++;memFirst=null;document.getElementById('memoryStatus').textContent='Moves: '+memMoves+' · Pairs: '+memPairs;if(memPairs===6)document.getElementById('memoryStatus').textContent='You found every pair! 🌟'}
+ else{memLock=true;const prev=memFirst;memFirst=null;setTimeout(()=>{prev.textContent='?';b.textContent='?';prev.classList.remove('revealed');b.classList.remove('revealed');memLock=false},750)}
+}
+initMemory();
+
+// Game 3: mystery gifts
+const giftMessages=['A year full of laughter and lovely surprises! 💗','May every little dream of yours grow into something wonderful! 🌟','A reminder that you are appreciated. Happy New Year! 🎀'];
+function openGift(i){document.getElementById('giftResult').textContent=giftMessages[i];}
+function resetGifts(){document.getElementById('giftResult').textContent='Choose a gift to reveal a new surprise...';}
+
+// Game 4: best friend quiz
+const questions=[
+ {q:'What should every new year bring?',a:['More happiness','More homework','More worries'],correct:0,why:'Exactly! More happiness and good memories. 💜'},
+ {q:'What makes a friendship shine?',a:['Kindness and trust','Only gifts','Never talking'],correct:0,why:'Kindness and trust make friendship special. ⭐'},
+ {q:'What should Sunidhi never stop doing?',a:['Believing in her dreams','Giving up','Hiding her smile'],correct:0,why:'Keep believing in your dreams, Sunidhi! 🌙'},
+ {q:'What is this little website made with?',a:['Good wishes and friendship','Homework','Space dust only'],correct:0,why:'A little code, lots of good wishes and friendship! ❤️'}
+];
+let quizIndex=-1;
+function nextQuiz(){quizIndex=(quizIndex+1)%questions.length;const q=questions[quizIndex];document.getElementById('quizQuestion').textContent=q.q;document.getElementById('quizFeedback').textContent='';const box=document.getElementById('quizOptions');box.innerHTML='';q.a.forEach((answer,i)=>{const b=document.createElement('button');b.textContent=answer;b.onclick=()=>{document.getElementById('quizFeedback').textContent=i===q.correct?q.why:'Nice try! Have another guess. 😊'};box.appendChild(b)})}
+
+// Game 5: lucky wish
+const wishes=['May you find joy in the little things. 🌷','May your confidence grow with every new day. ⭐','May kind people and good moments find you. 💗','May your dreams feel closer every day. 🌙','May 2027 surprise you in the loveliest ways. 🎁','May your smile have a hundred reasons. ✨'];
+function newWish(){document.getElementById('luckyWish').textContent=wishes[Math.floor(Math.random()*wishes.length)]}
+
+// Fireworks
+function celebrate(){const layer=document.getElementById('fireworks');for(let i=0;i<24;i++){const e=document.createElement('div');e.className='burst';e.textContent=['🎆','✨','🎇','⭐','💜'][Math.floor(Math.random()*5)];e.style.left=Math.random()*95+'%';e.style.top=(45+Math.random()*45)+'%';e.style.animationDelay=Math.random()*.6+'s';layer.appendChild(e);setTimeout(()=>e.remove(),2400)}}
+
+// Original synthesized ambient notes; audio begins only after the user taps Play.
+let audioCtx=null,musicTimer=null,musicOn=false,noteIndex=0;
+const notes=[261.63,329.63,392,523.25,392,329.63,293.66,349.23];
+function playNote(){
+ if(!audioCtx||!musicOn)return;
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[noteIndex%notes.length];noteIndex++;
+ gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.65);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.7);
+}
+async function toggleMusic(){
+ const btn=document.getElementById('musicButton');
+ if(!musicOn){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.textContent='Audio not supported on this browser';return}
+  audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')await audioCtx.resume();musicOn=true;playNote();musicTimer=setInterval(playNote,720);btn.textContent='⏸ Pause Galaxy Music';
+ }else{musicOn=false;clearInterval(musicTimer);btn.textContent='▶ Play Galaxy Music'}
+}
+</script>
+</body>
+</html>
